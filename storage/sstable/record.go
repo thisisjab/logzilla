@@ -34,7 +34,7 @@ var (
 )
 
 // EncodeRecordToBytes serializes an entity.LogRecord into SSTable binary format.
-// Format: rec_len (u32) | payload | crc32 (u32).
+// Format: rec_len (u32) | payload | crc32 (u32). // TODO: CRC32 for each record? Isn't this too much?
 func EncodeRecordToBytes(record entity.LogRecord) ([]byte, error) {
 	var buf bytes.Buffer
 	// Reserve 4 bytes for rec_len
